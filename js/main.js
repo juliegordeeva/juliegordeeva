@@ -3,7 +3,8 @@ const nav = document.getElementById('site-nav');
 const navToggle = document.querySelector('.nav-toggle');
 const leadForm = document.getElementById('leadForm');
 const formStatus = document.getElementById('form-status');
-const LEAD_EMAIL = 'prof@jgordeeva.ru';
+const formSubmit = document.getElementById('form-submit');
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/prof@jgordeeva.ru';
 
 function closeNav() {
   nav?.classList.remove('is-open');
@@ -21,6 +22,13 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     event.preventDefault();
     closeNav();
+
+    const route = link.getAttribute('data-route');
+    const routeSelect = document.getElementById('route');
+    if (route && routeSelect) {
+      routeSelect.value = route;
+    }
+
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
@@ -43,9 +51,21 @@ function setFormStatus(message, type) {
   formStatus.className = 'form-status is-' + type;
 }
 
-// mailto — осознанный выбор заказчика (до Telegram-бота).
-leadForm?.addEventListener('submit', (event) => {
+function getUtmPayload() {
+  const params = new URLSearchParams(window.location.search);
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const utm = {};
+  keys.forEach((key) => {
+    const value = params.get(key);
+    if (value) utm[key] = value;
+  });
+  return utm;
+}
+
+leadForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
+
+  if (formSubmit?.disabled) return;
 
   const consentPD = document.getElementById('consent-pd')?.checked;
   if (!consentPD) {
@@ -54,25 +74,60 @@ leadForm?.addEventListener('submit', (event) => {
   }
 
   const name = (document.getElementById('name')?.value || '').trim();
-  const phone = (document.getElementById('phone')?.value || '').trim();
-  const email = (document.getElementById('email')?.value || '').trim();
-  const news = !!document.getElementById('consent-news')?.checked;
+  const role = (document.getElementById('role')?.value || '').trim();
+  const contact = (document.getElementById('contact')?.value || '').trim();
+  const task = (document.getElementById('task')?.value || '').trim();
+  const route = (document.getElementById('route')?.value || '').trim();
+  const honeypot = (leadForm.querySelector('[name="_gotcha"]')?.value || '').trim();
 
-  if (!name || !phone || !email) {
-    setFormStatus('Заполните имя, телефон и email.', 'error');
+  if (honeypot) return;
+
+  if (!name || !role || !contact || !task || !route) {
+    setFormStatus('Заполните все обязательные поля формы.', 'error');
     return;
   }
 
-  const subject = encodeURIComponent('Заявка с сайта gordeeva.radarexec.ru');
-  const body = encodeURIComponent(
-    'Имя: ' + name + '\n' +
-    'Телефон: ' + phone + '\n' +
-    'Email: ' + email + '\n' +
-    'Согласие на рассылку: ' + (news ? 'да' : 'нет') + '\n' +
-    'Дата: ' + new Date().toLocaleString('ru-RU') + '\n\n' +
-    'Запрос:\n'
-  );
+  const payload = {
+    name,
+    role,
+    contact,
+    task,
+    route,
+    page: window.location.href,
+    referrer: document.referrer || '',
+    submitted_at: new Date().toISOString(),
+    _subject: 'Заявка с сайта gordeeva.radarexec.ru — ' + route,
+    _template: 'table',
+    ...getUtmPayload(),
+  };
 
-  window.location.href = 'mailto:' + LEAD_EMAIL + '?subject=' + subject + '&body=' + body;
-  setFormStatus('Если почтовый клиент не открылся — напишите на prof@jgordeeva.ru или в Telegram.', 'success');
+  formSubmit.disabled = true;
+  formSubmit.setAttribute('aria-busy', 'true');
+  setFormStatus('Отправляем заявку…', 'pending');
+
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error('Formsubmit HTTP ' + response.status);
+    }
+
+    leadForm.reset();
+    setFormStatus('Заявка отправлена. Я свяжусь с вами по указанному контакту.', 'success');
+  } catch (error) {
+    setFormStatus(
+      'Не удалось отправить форму. Напишите на prof@jgordeeva.ru или в Telegram @Prof_jouls.',
+      'error'
+    );
+  } finally {
+    formSubmit.disabled = false;
+    formSubmit.removeAttribute('aria-busy');
+  }
 });

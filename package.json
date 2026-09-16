@@ -1,7 +1,7 @@
 {
   "name": "site-tilda-2",
   "private": true,
-  "description": "Executive advisory landing — Юлия Гордеева",
+  "description": "Personal brand producing landing — Юлия Гордеева",
   "scripts": {
     "screenshots": "node scripts/screenshot.mjs",
     "pdf": "node scripts/build-pdf.mjs",
