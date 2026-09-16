@@ -963,11 +963,25 @@ p {
 .lang-switch {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--text-secondary);
-  cursor: default;
   user-select: none;
+}
+
+.lang-switch a {
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.lang-switch a:hover,
+.lang-switch a[aria-current="page"] {
+  color: var(--text);
+}
+
+.lang-switch a[aria-current="page"] {
+  font-weight: 600;
   pointer-events: none;
 }
 

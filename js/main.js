@@ -5,6 +5,25 @@ const leadForm = document.getElementById('leadForm');
 const formStatus = document.getElementById('form-status');
 const formSubmit = document.getElementById('form-submit');
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/prof@jgordeeva.ru';
+const isEn = document.documentElement.lang === 'en';
+
+const copy = isEn
+  ? {
+      consent: 'Please confirm your consent to personal data processing.',
+      required: 'Please fill in all required fields.',
+      pending: 'Sending your request…',
+      success: 'Request sent. I will get back to you via the contact you shared.',
+      error: 'Could not send the form. Write to prof@jgordeeva.ru or Telegram @Prof_jouls.',
+      subjectPrefix: 'Inquiry from gordeeva.radarexec.ru/en — ',
+    }
+  : {
+      consent: 'Пожалуйста, подтвердите согласие на обработку персональных данных.',
+      required: 'Заполните все обязательные поля формы.',
+      pending: 'Отправляем заявку…',
+      success: 'Заявка отправлена. Я свяжусь с вами по указанному контакту.',
+      error: 'Не удалось отправить форму. Напишите на prof@jgordeeva.ru или в Telegram @Prof_jouls.',
+      subjectPrefix: 'Заявка с сайта gordeeva.radarexec.ru — ',
+    };
 
 function closeNav() {
   nav?.classList.remove('is-open');
@@ -69,7 +88,7 @@ leadForm?.addEventListener('submit', async (event) => {
 
   const consentPD = document.getElementById('consent-pd')?.checked;
   if (!consentPD) {
-    setFormStatus('Пожалуйста, подтвердите согласие на обработку персональных данных.', 'error');
+    setFormStatus(copy.consent, 'error');
     return;
   }
 
@@ -83,7 +102,7 @@ leadForm?.addEventListener('submit', async (event) => {
   if (honeypot) return;
 
   if (!name || !role || !contact || !task || !route) {
-    setFormStatus('Заполните все обязательные поля формы.', 'error');
+    setFormStatus(copy.required, 'error');
     return;
   }
 
@@ -93,17 +112,18 @@ leadForm?.addEventListener('submit', async (event) => {
     contact,
     task,
     route,
+    language: document.documentElement.lang || 'ru',
     page: window.location.href,
     referrer: document.referrer || '',
     submitted_at: new Date().toISOString(),
-    _subject: 'Заявка с сайта gordeeva.radarexec.ru — ' + route,
+    _subject: copy.subjectPrefix + route,
     _template: 'table',
     ...getUtmPayload(),
   };
 
   formSubmit.disabled = true;
   formSubmit.setAttribute('aria-busy', 'true');
-  setFormStatus('Отправляем заявку…', 'pending');
+  setFormStatus(copy.pending, 'pending');
 
   try {
     const response = await fetch(FORMSUBMIT_ENDPOINT, {
@@ -120,12 +140,9 @@ leadForm?.addEventListener('submit', async (event) => {
     }
 
     leadForm.reset();
-    setFormStatus('Заявка отправлена. Я свяжусь с вами по указанному контакту.', 'success');
+    setFormStatus(copy.success, 'success');
   } catch (error) {
-    setFormStatus(
-      'Не удалось отправить форму. Напишите на prof@jgordeeva.ru или в Telegram @Prof_jouls.',
-      'error'
-    );
+    setFormStatus(copy.error, 'error');
   } finally {
     formSubmit.disabled = false;
     formSubmit.removeAttribute('aria-busy');
