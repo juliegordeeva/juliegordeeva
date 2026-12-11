@@ -386,7 +386,7 @@ p {
 
 .portrait-img {
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
 }
 
 .portrait-placeholder {
