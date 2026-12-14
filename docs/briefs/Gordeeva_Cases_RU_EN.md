@@ -14,7 +14,7 @@
 |---|---|---|---|
 | [Маркетинговый план к собеседованию](#sales-interview) | Руководителю предстоит обсудить, как привлекать покупателей, когда продажи перестали расти. | План совместных мероприятий с партнёрами. | Руководитель представил план на собеседовании. |
 | [EdTech](#edtech-growth) | Акционерам предстоит выбрать новое направление и руководителя для него. | Анализ рынков и ресурсов, сценарии, концепция, план внедрения и дашборд. | Кандидат возглавил направление, компания выделила бюджет. |
-| [Внешняя торговля](#international-partnerships) | Нужен пример выбора страны и партнёров для международного развития. | Карта рынков, контактов и возможностей сотрудничества, сценарии и риски. | Кандидатка получила директорскую роль по развитию международных связей в крупном российском холдинге. |
+| [Внешняя торговля](#international-partnerships) | Нужен пример выбора страны и партнёров для международного развития. | Карта рынков, контактов и возможностей сотрудничества, сценарии и риски. | Кандидат получил директорскую роль по развитию международных связей в крупном российском холдинге. |
 | [Assessment Day](#assessment-day) | Руководителю предстоит оценка. Полезно показать, как устроена частная подготовка участника. | На встречах такого формата можно подготовить план разбора учебного кейса и отрепетировать ответы комиссии. | Юлия провела индивидуальное консультирование. Баллы, оценка и последующее назначение не сообщались. |
 | [Business Review](#business-review) | Руководителю предстоит представить результаты высшему руководству и ответить на возражения. | Структура презентации на обезличенном материале, разбор завершённых проектов и вопросов о собственном развитии, репетиция выступления. | Подготовка и репетиция проведены. Решение высшего руководства по итогам встречи не сообщалось. |
 
@@ -112,29 +112,29 @@ The candidate presented the business concept, a phased implementation plan and a
 
 ## 3. Международные партнёрства во внешней торговле
 
-**Кратко для карточки, RU.** Кандидатке на должность директора по развитию поручили показать, с кем компания могла бы работать за рубежом. Она собрала контакты на форумах, сравнила рынки и представила карту партнёрств с выбором страны, направления и потенциальных партнёров. Впоследствии она получила директорскую роль по развитию международных связей в крупном российском холдинге.
+**Кратко для карточки, RU.** Кандидату на должность директора по развитию поручили показать, с кем компания могла бы работать за рубежом. Кандидат собрал контакты на форумах, сравнил рынки и представил карту партнёрств с выбором страны, направления и потенциальных партнёров. Впоследствии получил директорскую роль по развитию международных связей в крупном российском холдинге.
 
-**Card copy, EN.** A candidate for a business development director role was asked to identify potential overseas partners. She used contacts from trade forums to compare markets and present a partnership map for a chosen country and business area. She went on to take a director-level role in international business relations at a large Russian group.
+**Card copy, EN.** A candidate for a business development director role was asked to identify potential overseas partners. The candidate used contacts from trade forums to compare markets and present a partnership map for a chosen country and business area, and went on to take a director-level role in international business relations at a large Russian group.
 
 ### Текст для страницы, RU
 
 **Как выбрать страну и партнёров для развития внешней торговли**
 
-На собеседовании во внешнеторговую компанию кандидатке дали задание — показать карту потенциальных деловых контактов. Мы предложили ей посетить несколько внешнеэкономических форумов, в том числе международный экспортный форум «Сделано в России».
+На собеседовании во внешнеторговую компанию кандидату дали задание — показать карту потенциальных деловых контактов. Мы предложили посетить несколько внешнеэкономических форумов, в том числе международный экспортный форум «Сделано в России».
 
-По итогам встреч мы вместе распределили контакты по рынкам и возможным направлениям сотрудничества. Для каждого варианта разобрали, как могли развиваться отношения и какие риски стоило учесть. Так кандидатка выбрала страну, направление работы и потенциальных партнёров, с которыми имело смысл продолжить разговор.
+По итогам встреч мы вместе распределили контакты по рынкам и возможным направлениям сотрудничества. Для каждого варианта разобрали, как могли развиваться отношения и какие риски стоило учесть. Так кандидат выбрал страну, направление работы и потенциальных партнёров, с которыми имело смысл продолжить разговор.
 
-Кандидатка представила карту международных партнёрств и перспектив развития. В ней было видно, с кем можно начать работу и почему выбран именно этот рынок. Она получила директорскую роль по развитию международных связей в крупном российском холдинге.
+Кандидат представил карту международных партнёрств и перспектив развития. В ней было видно, с кем можно начать работу и почему выбран именно этот рынок. Кандидат получил директорскую роль по развитию международных связей в крупном российском холдинге.
 
 ### Page copy, EN
 
 **Choosing a market and potential partners for an international trading business**
 
-As part of an interview for a business development director role, a candidate was asked to map potential business contacts abroad. We suggested she attend several trade forums, including the Made in Russia International Export Forum.
+As part of an interview for a business development director role, a candidate was asked to map potential business contacts abroad. We suggested attending several trade forums, including the Made in Russia International Export Forum.
 
-After the meetings, we grouped her contacts by market and by the kind of partnership each might offer. We explored how the relationships could develop and assessed the risks of each option. She selected a country, a business area and the potential partners worth approaching next.
+After the meetings, we grouped the contacts by market and by the kind of partnership each might offer. We explored how the relationships could develop and assessed the risks of each option. The candidate selected a country, a business area and the potential partners worth approaching next.
 
-The candidate presented a map of international partnerships and opportunities. It showed whom the company could approach and why she had chosen that market. She went on to take a director-level role in international business relations at a large Russian group.
+The candidate presented a map of international partnerships and opportunities. It showed whom the company could approach and why that market had been chosen. The candidate went on to take a director-level role in international business relations at a large Russian group.
 
 **Основание для публикации.** Задание, участие в форумах, подготовленный материал и последующую роль сообщила Юлия Гордеева. Официальное название форума сверено у организатора. Страна, контрагенты и компания в открытом тексте не названы. Встречи с потенциальными партнёрами не обозначать как подписанные контракты. [Международный экспортный форум «Сделано в России»](https://madeinrussia.com/forum/memo/)
 
