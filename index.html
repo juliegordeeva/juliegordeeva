@@ -250,17 +250,13 @@
               <a href="privacy-policy.html" rel="noopener noreferrer">Политика обработки данных</a>
             </div>
           </div>
-          <button type="submit" class="primary" id="sendPreview" aria-describedby="previewWarning">Отправить запрос Юлии</button>
+          <button type="submit" class="primary" id="sendPreview" aria-describedby="form-status">Отправить запрос Юлии</button>
+          <p id="form-status" role="status" aria-atomic="true"></p>
         </form>
         <div class="direct">
           <h3>Можно написать напрямую</h3>
           <a href="mailto:prof@jgordeeva.ru">prof@jgordeeva.ru</a>
           <a href="https://t.me/Prof_jouls" target="_blank" rel="noopener noreferrer">Telegram · @Prof_jouls</a>
-        </div>
-        <div class="return-actions">
-          <button type="button" id="returnToTopics">Вернуться к вопросам</button>
-          <span id="previewWarning">Макет · Отправка отключена</span>
-          <button type="button" id="restart">Начать заново</button>
         </div>
       </section>
     </div>
@@ -309,10 +305,6 @@
       </footer>
     </div>
   </div>
-  <dialog aria-label="Назначение элемента макета">
-    <p></p>
-    <form method="dialog"><button class="primary">Закрыть</button></form>
-  </dialog>
   <dialog id="profileDialog" aria-label="Международное портфолио / International portfolio">
 <div id="folio">
       <div class="folio-bar">
@@ -344,17 +336,17 @@
   </dialog>
   
 
-<script>
+  <script src="js/home-enquiry.js"></script>
+  <script>
 
     const sections = {system:document.getElementById('system'),sample:document.getElementById('sample'),why:document.getElementById('why'),faq:document.getElementById('faq'),form:document.getElementById('form'),ecosystem:document.getElementById('ecosystem')};
     const burger = document.querySelector('.burger');
-    const dialog = document.querySelector('dialog');
     function closeMenu() { burger.setAttribute('aria-expanded', 'false'); }
     burger.addEventListener('click', () => {
       burger.setAttribute('aria-expanded', String(burger.getAttribute('aria-expanded') !== 'true'));
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true' && !dialog.open) {
+      if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true' && !profileDialog.open) {
         closeMenu();
         burger.focus();
       }
@@ -365,7 +357,6 @@
     const firstButton = document.querySelector('#discuss');
     let openedByVisitor = null;
     let editedInForm = false;
-    const backFromForm = document.querySelector('#returnToTopics');
     const produce = document.querySelector('#produce');
     document.getElementById('copyYear').textContent = String(new Date().getFullYear());
     const inviteExpert = document.querySelector('#inviteExpert');
@@ -374,18 +365,11 @@
     const profileDialog = document.querySelector('#profileDialog');
     const openPortfolio = document.querySelector('#openPortfolio');
     const closePortfolio = document.querySelector('#close-portfolio');
-    let sourceLink = null;
     function navigate(name) {
       closeMenu();
-      if (name !== 'form') sourceLink = null;
       sections[name].scrollIntoView({block:'start'});
     }
-    for (const link of document.querySelectorAll('a[href="#system"], a[href="#sample"], a[href="#why"]')) {
-      link.addEventListener('click', () => {
-        closeMenu();
-        sourceLink=null;
-      });
-    }
+    document.getElementById('navigation').addEventListener('click', closeMenu);
     items.forEach((item, index) => {
       item.querySelector('summary').addEventListener('click', () => {
         openedByVisitor = item.open ? null : index;
@@ -462,9 +446,13 @@
       if (typeof languageLink !== "undefined" && languageLink) languageLink.href = translatedLink('form');
       if (otherProfileLink) otherProfileLink.href = translatedLink('form', true);
     }
-    function loadEnquiry() {
-      const query = new URLSearchParams(location.search);
-      const code = query.get('service');
+    function loadEnquiry(query) {
+      const legacyRoutes = new Map([
+        ['личный бренд', 'concept'], ['personal brand', 'concept'],
+        ['система запуска', 'launch-system'], ['launch system', 'launch-system'],
+        ['сопровождение', 'retainer'], ['retainer', 'retainer']
+      ]);
+      const code = query.get('service') || legacyRoutes.get(query.get('route'));
       const standard = [...choices].find(choice => choice.dataset.code === code);
       const legacy = knownLinks.get(code);
       if (legacy) linkedService = code;
@@ -501,32 +489,14 @@
     });
     document.querySelector('#write').addEventListener('click', event => {
       event.preventDefault();
-      sourceLink = null;
       const previous = [...choices].find(c => c.checked);
       const deliberate = openedByVisitor !== null && items[openedByVisitor].open;
       openForm(previous?.value ?? (deliberate ? choices[openedByVisitor].value : null));
     });
-    task.addEventListener('input', () => task.setCustomValidity(''));
-    enquiry.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!task.value.trim()) {
-        task.setCustomValidity('Коротко опишите задачу.');
-        task.reportValidity();
-        return;
-      }
-      dialog.querySelector('p').textContent = 'Проверка макета завершена. Данные остались в этом окне, заявка не отправлена.';
-      dialog.showModal();
-    });
-
     function openForm(topic) {
       if (!editedInForm) {
         for (const radio of choices) radio.checked = radio.value === topic;
       }
-      backFromForm.textContent = 'Вернуться к вопросам';
-      if (sourceLink) backFromForm.textContent = sourceLink===produce ? 'К примерам' : 'К списку услуг';
-      if (sourceLink===inviteExpert) backFromForm.textContent = 'К приглашению эксперта';
-      if (sourceLink===faqAction) backFromForm.textContent = 'К частым вопросам';
-      if (sourceLink===aboutAction) backFromForm.textContent = 'К разделу «Обо мне»';
       syncFields();
       closeMenu();
       formPreview.focus({preventScroll: true});
@@ -534,7 +504,6 @@
     }
     firstButton.addEventListener('click', event => {
       event.preventDefault();
-      sourceLink = null;
       selectConsultation();
       const chosen = openedByVisitor !== null && items[openedByVisitor].open;
       openForm(chosen ? choices[openedByVisitor].value : null);
@@ -542,7 +511,6 @@
     for (const link of document.querySelectorAll('[data-subject]')) {
       link.addEventListener('click', event => {
         event.preventDefault();
-        sourceLink = link;
         selectConsultation();
         openForm(link.dataset.subject);
       });
@@ -555,13 +523,11 @@
     }
     produce.addEventListener('click', event => {
       event.preventDefault();
-      sourceLink=produce;
       selectConsultation();
       openForm('public');
     });
     inviteExpert.addEventListener('click', event => {
       event.preventDefault();
-      sourceLink = inviteExpert;
       if (!editedInForm) {
         linkedService = 'book-expert';
         full.checked = false;
@@ -570,7 +536,6 @@
     });
     faqAction.addEventListener('click', event => {
       event.preventDefault();
-      sourceLink = faqAction;
       if (!editedInForm) {
         linkedService = 'representation';
         full.checked = true;
@@ -580,7 +545,6 @@
     function contactFromProfile() {
       const current = [...choices].find(choice => choice.checked);
       const hasQuestion = openedByVisitor !== null && items[openedByVisitor].open;
-      sourceLink = aboutAction;
       openForm(current?.value ?? (hasQuestion ? choices[openedByVisitor].value : null));
     }
     aboutAction.addEventListener('click', event => {
@@ -608,36 +572,6 @@
       profileDialog.close();
       contactFromProfile();
     });
-    function returnToTopics() {
-      const topic = document.querySelector('.topics details[open]') || items[0];
-      topic.querySelector('summary').focus({preventScroll: true});
-      document.querySelector('.topics').scrollIntoView({block: 'center'});
-    }
-    backFromForm.addEventListener('click', () => {
-      if (!sourceLink) {
-        returnToTopics();
-        return;
-      }
-      const origin=sourceLink;
-      const originSection = origin === inviteExpert ? sections.ecosystem : origin.closest('section');
-      navigate(originSection ? originSection.id : 'system');
-      if (origin === faqAction) faqAction.closest('details').open = true;
-      origin.focus({preventScroll:true});
-      const focusArea=origin.closest('article') || origin;
-      focusArea.scrollIntoView({block:'nearest'});
-    });
-    document.querySelector('#restart')?.addEventListener('click', () => {
-      openedByVisitor = null;
-      editedInForm = false;
-      linkedService = '';
-      enquiry.reset();
-      task.setCustomValidity('');
-      sourceLink=null;
-      choices.forEach(radio => { radio.checked = false; });
-      syncFields();
-      items.forEach((item, index) => { item.open = index === 3; });
-      returnToTopics();
-    });
     for (const item of items) {
       item.addEventListener('toggle', () => {
         if (!item.open) return;
@@ -649,8 +583,9 @@
     const requested = location.hash.slice(1);
     const anchor = requested === 'peer-workshop' ? 'sample' : requested;
     const validSection = pageSections.includes(anchor);
-    const hasService = new URLSearchParams(location.search).has('service');
-    if (hasService || anchor === 'form') loadEnquiry();
+    const incoming = new URLSearchParams(location.search);
+    const hasService = incoming.has('service') || incoming.has('route');
+    if (hasService || anchor === 'form') loadEnquiry(incoming);
     else syncFields();
     if (anchor === 'form' || (hasService && !validSection)) {
       openForm([...choices].find(choice => choice.checked)?.value ?? null);
@@ -658,104 +593,13 @@
       navigate(anchor);
     }
     if (typeof languageLink !== "undefined" && languageLink) languageLink.href = translatedLink(validSection ? anchor : (hasService ? 'form' : 'main'));
-  
 
-
-    // --- Production Formsubmit bridge (stand) ---
-    const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/prof@jgordeeva.ru';
-    const isEnPage = document.documentElement.lang === 'en';
-    const formCopy = isEnPage ? {
-      pending: 'Sending your request…',
-      success: 'Thank you, I’ve received your enquiry. I’ll reply within one business day.',
-      error: 'Your request was not sent. Please try again or write to me by email or Telegram.',
-      subjectPrefix: 'Enquiry from gordeeva.radarexec.ru — ',
-      required: 'Please fill in all required fields.',
-      consent: 'Please confirm your consent to personal data processing.'
-    } : {
-      pending: 'Отправляем заявку…',
-      success: 'Спасибо, я получила ваш запрос. Отвечу в течение одного рабочего дня.',
-      error: 'Запрос не отправлен. Попробуйте ещё раз или напишите мне на почту или в Telegram.',
-      subjectPrefix: 'Заявка с сайта gordeeva.radarexec.ru — ',
-      required: 'Заполните все обязательные поля формы.',
-      consent: 'Пожалуйста, подтвердите согласие на обработку персональных данных.'
-    };
-
-    function ensureStatusEl() {
-      let el = document.getElementById('form-status');
-      if (!el && enquiry) {
-        el = document.createElement('p');
-        el.id = 'form-status';
-        el.className = 'form-status';
-        el.setAttribute('role', 'status');
-        el.hidden = true;
-        enquiry.appendChild(el);
-      }
-      return el;
-    }
-    function setStatus(msg, type) {
-      const el = ensureStatusEl();
-      if (!el) return;
-      el.hidden = false;
-      el.textContent = msg;
-      el.className = 'form-status is-' + type;
-    }
-
-    if (enquiry) {
-      enquiry.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (enquiry.dataset.busy === '1') return;
-
-        const name = (document.getElementById('leadName')?.value || '').trim();
-        const contact = (document.getElementById('leadContact')?.value || '').trim();
-        const taskVal = (document.getElementById('task')?.value || '').trim();
-        const consent = enquiry.querySelector('input[type="checkbox"][required], #consent, [name="consent"]');
-        if (consent && !consent.checked) { setStatus(formCopy.consent, 'error'); return; }
-        if (!name || !contact || !taskVal) { setStatus(formCopy.required, 'error'); return; }
-
-        syncFields();
-        let service = enquiry.dataset.service || 'help-choose';
-        const trackVal = (service === 'assessment-business-review' && track && !track.disabled) ? track.value : '';
-        const videoOn = (service === 'assessment-business-review' && video && !video.disabled && video.checked);
-
-        const payload = {
-          name,
-          contact,
-          task: taskVal,
-          service,
-          language: document.documentElement.lang || 'ru',
-          page: location.origin + location.pathname,
-          referrer: document.referrer || '',
-          submitted_at: new Date().toISOString(),
-          _subject: formCopy.subjectPrefix + service + (trackVal ? ' / ' + trackVal : ''),
-          _template: 'table'
-        };
-        if (service === 'assessment-business-review') {
-          payload.track = trackVal || '';
-          payload.video_rehearsal = videoOn ? 'yes' : 'no';
-        }
-
-        enquiry.dataset.busy = '1';
-        const submitBtn = enquiry.querySelector('[type="submit"]');
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy','true'); }
-        setStatus(formCopy.pending, 'pending');
-        try {
-          const response = await fetch(FORMSUBMIT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          setStatus(formCopy.success, 'success');
-        } catch (err) {
-          setStatus(formCopy.error, 'error');
-        } finally {
-          enquiry.dataset.busy = '0';
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
-        }
-      }, true);
-    }
-
+    bindHomeEnquiry({
+      form: enquiry,
+      syncFields,
+      hasManualChoice: () => editedInForm,
+      restoreManualChoice: () => { editedInForm = true; }
+    });
   </script>
 </body>
 </html>
