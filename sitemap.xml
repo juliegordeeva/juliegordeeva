@@ -3,14 +3,14 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gordeeva.radarexec.ru/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/"/>
   </url>
   <url>
     <loc>https://gordeeva.radarexec.ru/en/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/"/>
@@ -85,4 +85,47 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/representation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/representation/"/>
   </url>
-</urlset>
+<!-- jg:links -->
+  <url>
+    <loc>https://gordeeva.radarexec.ru/columns/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/"/>
+  </url>
+  <url>
+    <loc>https://gordeeva.radarexec.ru/en/columns/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/"/>
+  </url>
+  <url>
+    <loc>https://gordeeva.radarexec.ru/columns/sharjah-branch/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/sharjah-branch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/sharjah-branch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/sharjah-branch/"/>
+  </url>
+  <url>
+    <loc>https://gordeeva.radarexec.ru/en/columns/sharjah-branch/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/sharjah-branch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/sharjah-branch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/sharjah-branch/"/>
+  </url>
+  <url>
+    <loc>https://gordeeva.radarexec.ru/columns/after-the-forum/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/after-the-forum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/after-the-forum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/after-the-forum/"/>
+  </url>
+  <url>
+    <loc>https://gordeeva.radarexec.ru/en/columns/after-the-forum/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gordeeva.radarexec.ru/columns/after-the-forum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gordeeva.radarexec.ru/en/columns/after-the-forum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gordeeva.radarexec.ru/columns/after-the-forum/"/>
+  </url>
+<!-- /jg:links --></urlset>
